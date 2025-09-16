@@ -1,0 +1,8 @@
+<div class="home-container">
+  <h2>Welcome to Home Page</h2>
+  <p *ngIf="master.user(); else guest">Hello, {{ master.user().username }}!</p>
+    <ng-template #guest>
+      <p>Please log in to create properties.</p>
+    </ng-template>
+<app-properties></app-properties>
+</div>

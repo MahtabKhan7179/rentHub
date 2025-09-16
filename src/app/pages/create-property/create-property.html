@@ -1,0 +1,32 @@
+<div class="form-container">
+  <h2>Create New Property</h2>
+  <form (ngSubmit)="submitProperty()">
+    <input type="text" placeholder="Property Title" [(ngModel)]="property.title" name="title" required />
+    <input type="text" placeholder="Type (Rent/Sale)" [(ngModel)]="property.type" name="type" required />
+    <input type="text" placeholder="Price" [(ngModel)]="property.price" name="price" required />
+    <input type="text" placeholder="Location" [(ngModel)]="property.location" name="location" required />
+
+    <h3>Contact Details</h3>
+    <input type="text" placeholder="Name" [(ngModel)]="property.contactName" name="contactName" required />
+    <input type="text" placeholder="Phone" [(ngModel)]="property.contactPhone" name="contactPhone" required />
+    <input type="email" placeholder="Email" [(ngModel)]="property.contactEmail" name="contactEmail" required />
+
+    <h3>Additional Info</h3>
+    <label>
+      <input type="checkbox" [(ngModel)]="property.furnished" name="furnished" />
+      Furnished
+    </label>
+
+    <h4>Amenities</h4>
+    <label><input type="checkbox" [(ngModel)]="property.amenities.parking" name="parking" /> Parking</label>
+    <label><input type="checkbox" [(ngModel)]="property.amenities.lift" name="lift" /> Lift</label>
+    <label><input type="checkbox" [(ngModel)]="property.amenities.gym" name="gym" /> Gym</label>
+    <label><input type="checkbox" [(ngModel)]="property.amenities.wifi" name="wifi" /> Wi-Fi</label>
+
+    <h4>Vegetarian Preference</h4>
+    <label><input type="radio" [(ngModel)]="property.vegetarianPreferred" name="vegPref" value="Yes" /> Yes</label>
+    <label><input type="radio" [(ngModel)]="property.vegetarianPreferred" name="vegPref" value="No" /> No</label>
+
+    <button type="submit">Create Property</button>
+  </form>
+</div>

@@ -1,0 +1,62 @@
+<div *ngIf="master.user(); else guest" class="registration-container">
+  <h2>Create New Property</h2>
+  <form (ngSubmit)="createProperty()">
+    <input type="text" placeholder="Title" name="title" [(ngModel)]="propertyObj.title" name="username" required />
+    <textarea placeholder="Description" name="description" [(ngModel)]="propertyObj.description" id=""
+      required></textarea>
+    <textarea placeholder="Address" name="address" [(ngModel)]="propertyObj.address" id="" required></textarea>
+    <input type="text" placeholder="City" [(ngModel)]="propertyObj.city" name="city" required />
+    <input type="text" placeholder="State" [(ngModel)]="propertyObj.state" name="state" required />
+    <input type="number" placeholder="Pincode" [(ngModel)]="propertyObj.pincode" name="pincode" required />
+    <input type="number" placeholder="Price" [(ngModel)]="propertyObj.price" name="price" required />
+    <input type="text" placeholder="Thumbnail image" [(ngModel)]="propertyObj.thumbnailImage" name="thumbnailImage"
+      required />
+    <button type="submit">Add Property</button>
+
+    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </form>
+</div>
+<ng-template #guest>
+  <p>Please log in to create Properties and make enquiry.</p>
+</ng-template>
+
+<div class="properties-container">
+  <h2>Available Properties</h2>
+  <div class="property-card" *ngFor="let property of registeredProperties">
+    <img [src]="property.thumbnailImage" alt="{{ property.title }}" class="property-image" />
+    <h3>{{ property.title }}</h3>
+    <p><strong>Type:</strong> {{ property.propertyType }}</p>
+    <p><strong>Price: $</strong> {{ property.price }}</p>
+    <p><strong>Address:</strong> {{ property.address }}</p>
+
+    <button (click)="toggleDetails(property)">
+      {{ property.showDetails ? 'Hide Details' : 'View Details' }}
+    </button>
+
+    <div *ngIf="property.showDetails" class="details">
+      <p>{{ property.description }}</p>
+      <button *ngIf="master.user()" class="enquiry-btn" (click)="makeEnquiry(property)">Make Enquiry</button>
+    <hr />
+
+    <div class="comments-section">
+      <h3>Comments</h3>
+
+      <div *ngIf="master.user(); else guest">
+        <textarea [(ngModel)]="commentText" placeholder="Write your comment..."></textarea>
+        <button (click)="submitComment(property)">Submit Comment</button>
+      </div>
+
+      <ng-template #guest>
+        <p>Please log in to post a comment.</p>
+      </ng-template>
+
+      <div class="comment" *ngFor="let comment of comments">
+        <p><strong>{{ comment.username }}</strong> <em>{{ comment.timestamp | date:'short' }}</em></p>
+        <p>{{ comment.text }}</p>
+      </div>
+    </div>
+    </div>
+  </div>
+
+</div>

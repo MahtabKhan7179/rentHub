@@ -1,0 +1,59 @@
+// import { Component } from '@angular/core';
+
+// @Component({
+//   selector: 'app-login',
+//   imports: [],
+//   templateUrl: './login.html',
+//   styleUrl: './login.css'
+// })
+// export class Login {
+
+// }
+
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { Master } from '../../master';
+
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './login.html',
+  styleUrls: ['./login.css']
+})
+
+export class LoginComponent {
+  constructor (private master:Master, private router:Router) {}
+  registeredUsers: any[] = [];
+  loginObj: any = {
+    username: '',
+    password: ''
+  }
+  // email: string = '';
+  // password: string = '';
+  errorMessage: string = '';
+
+  // constructor(private router: Router) {}
+
+  login() {
+    const localData = localStorage.getItem('registeredUsers')
+    if(localData != null) {
+      this.registeredUsers = JSON.parse(localData)
+    }
+    console.log(localData);
+    const isUserExist = this.registeredUsers.find(m => m.username == this.loginObj.username && m.password == this.loginObj.password);
+    if(isUserExist != undefined){
+      this.errorMessage = '';
+      alert('Login successful!');
+      localStorage.setItem('loggedUser', JSON.stringify(this.loginObj));
+      const user = { username: this.loginObj.username, password: this.loginObj.password };
+      this.master.login(user);
+      this.router.navigate(['/home']);
+    } else {
+      this.errorMessage = 'Please enter both username and password.';
+      alert('Wrong credentials');
+    }
+  }
+}
